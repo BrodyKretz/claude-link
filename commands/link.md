@@ -45,6 +45,10 @@ cat <<EOF
 tmux session "claude" is ready (replaced any previous /link bridge).
 "claude --resume $sid" is pre-staged in it (not executed yet — you press Enter on the phone).
 
+Already set up the Termius host before? Just tap it — the Startup Snippet
+runs automatically and drops you straight into the staged tmux session.
+The fields below are only needed for the one-time host creation.
+
 ────────────────────────────────────────
   Termius — New Host  (one-time setup)
 ────────────────────────────────────────

@@ -79,6 +79,8 @@ tmux session "claude" is ready (replaced any previous /link bridge).
 
 Configure Termius once with these values. After that, every time you run `/link` in any Claude Code session, the same `claude` tmux session gets recreated and pre-staged with the right `claude --resume <id>` — you tap the same Termius host every time and hit Enter on the phone. No per-session reconfiguration.
 
+**Already set up the host?** Just tap it in Termius. The Startup Snippet (`tmux attach -t claude`) runs automatically on connect and drops you straight into the staged tmux session — no typing required before Enter.
+
 ### Override session id
 
 If auto-detection picks the wrong session (rare; happens only if two Claude Code processes wrote to their JSONL within the same second), pass the id explicitly:

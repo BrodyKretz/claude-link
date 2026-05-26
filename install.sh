@@ -11,7 +11,7 @@
 
 set -eo pipefail
 
-REPO_RAW="${CLAUDE_LINK_REPO_RAW:-https://raw.githubusercontent.com/brodyk/claude-link/main}"
+REPO_RAW="${CLAUDE_LINK_REPO_RAW:-https://raw.githubusercontent.com/BrodyKretz/claude-link/main}"
 DEST_DIR="$HOME/.claude/commands"
 DEST_FILE="$DEST_DIR/link.md"
 

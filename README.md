@@ -35,13 +35,13 @@ The Claude Code process is bolted to its terminal's pty — you can't cleanly tr
 One-liner:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<you>/claude-link/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/BrodyKretz/claude-link/main/install.sh | bash
 ```
 
 Or clone and run:
 
 ```bash
-git clone https://github.com/<you>/claude-link.git
+git clone https://github.com/BrodyKretz/claude-link.git
 cd claude-link
 ./install.sh
 ```

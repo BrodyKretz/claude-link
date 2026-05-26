@@ -34,18 +34,19 @@ dns=$(tailscale status --self --json | jq -r '.Self.DNSName' | sed 's/\.$//')
 ip=$(tailscale ip -4 | head -1)
 proj=$(basename "$PWD")
 
-# 4. (Re)create the staged tmux session
-tmux kill-session -t "link-$sid" 2>/dev/null || true
-tmux new -d -s "link-$sid" -c "$PWD"
-tmux send-keys -t "link-$sid" "claude --resume $sid"
+# 4. (Re)create the staged tmux session — fixed name "claude" so the
+#    Termius Startup Snippet stays stable across /link invocations.
+tmux kill-session -t claude 2>/dev/null || true
+tmux new -d -s claude -c "$PWD"
+tmux send-keys -t claude "claude --resume $sid"
 
 # 5. Output (verbatim to user)
 cat <<EOF
-tmux session "link-$sid" is ready.
+tmux session "claude" is ready (replaced any previous /link bridge).
 "claude --resume $sid" is pre-staged in it (not executed yet — you press Enter on the phone).
 
 ────────────────────────────────────────
-  Termius — New Host
+  Termius — New Host  (one-time setup)
 ────────────────────────────────────────
   Label:            Claude — $proj
   IP or Hostname:   $dns
@@ -54,7 +55,7 @@ tmux session "link-$sid" is ready.
   Use Mosh:         off
   Port:             22
   Username:         $USER
-  Startup Snippet:  tmux attach -t link-$sid
+  Startup Snippet:  tmux attach -t claude
   Credentials:      your existing SSH key or password
 ────────────────────────────────────────
 

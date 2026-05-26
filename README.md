@@ -59,11 +59,11 @@ In any Claude Code session:
 The command outputs something like:
 
 ```
-tmux session "link-ad0edd42-..." is ready.
+tmux session "claude" is ready (replaced any previous /link bridge).
 "claude --resume ad0edd42-..." is pre-staged in it.
 
 ────────────────────────────────────────
-  Termius — New Host
+  Termius — New Host  (one-time setup)
 ────────────────────────────────────────
   Label:            Claude — myproject
   IP or Hostname:   your-mac.tailXXXX.ts.net
@@ -72,12 +72,12 @@ tmux session "link-ad0edd42-..." is ready.
   Use Mosh:         off
   Port:             22
   Username:         you
-  Startup Snippet:  tmux attach -t link-ad0edd42-...
+  Startup Snippet:  tmux attach -t claude
   Credentials:      your existing SSH key or password
 ────────────────────────────────────────
 ```
 
-Open Termius on your phone, add a new host using those values, save, tap to connect. You'll land inside tmux with `claude --resume ...` already on the prompt. Press Enter to resume.
+Configure Termius once with these values. After that, every time you run `/link` in any Claude Code session, the same `claude` tmux session gets recreated and pre-staged with the right `claude --resume <id>` — you tap the same Termius host every time and hit Enter on the phone. No per-session reconfiguration.
 
 ### Override session id
 
@@ -93,7 +93,7 @@ If auto-detection picks the wrong session (rare; happens only if two Claude Code
 
 - Resolves the session id from `$ARGUMENTS` or by picking the newest `.jsonl` in `~/.claude/projects/<encoded-cwd>/`.
 - Reads your Tailscale DNS name and IPv4 from `tailscale status --self --json` and `tailscale ip -4`.
-- Idempotently kills and recreates `tmux new -d -s link-<sid> -c <cwd>`, then `tmux send-keys` the resume command **without** pressing Enter.
+- Idempotently kills and recreates a fixed tmux session named `claude` (so the Termius Startup Snippet stays the same across runs), then `tmux send-keys` the resume command into it **without** pressing Enter.
 - Prints a Termius-formatted host config.
 
 Nothing is hardcoded to a specific user, hostname, or IP — it picks them up at runtime from your environment.
